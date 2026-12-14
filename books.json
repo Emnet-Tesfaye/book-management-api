@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "Fikir Eske Mekabir",
+    "author": "Haddis Alemayehu",
+    "genre": "Fiction"
+  },
+  {
+    "id": 2,
+    "title": "A Brief History of Time",
+    "author": "Stephen Hawking",
+    "genre": "Science"
+  },
+  {
+    "id": 3,
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "genre": "History"
+  }
+]
