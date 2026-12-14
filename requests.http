@@ -1,0 +1,90 @@
+# Requests for the VS Code "REST Client" extension.
+# Start the server first with: npm start
+# Click "Send Request" above each request. Run them from top to bottom
+# right after a fresh server start, so the new book gets id 4.
+
+@baseUrl = http://localhost:3000
+
+### 1. Health check -> 200
+GET {{baseUrl}}/health
+
+### 2. List all books -> 200
+GET {{baseUrl}}/books
+
+### 3. Filter by genre (case does not matter) -> 200
+GET {{baseUrl}}/books?genre=fiction
+
+### 4. Filter with no matches -> 200 and []
+GET {{baseUrl}}/books?genre=Poetry
+
+### 5. Get one book -> 200
+GET {{baseUrl}}/books/1
+
+### 6. Create a book -> 201 and Location: /books/4
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{"title":"Things Fall Apart","author":"Chinua Achebe","genre":"Fiction"}
+
+### 7. Read the new book -> 200
+GET {{baseUrl}}/books/4
+
+### 8. Replace the book (all three fields) -> 200
+PUT {{baseUrl}}/books/4
+Content-Type: application/json
+
+{"title":"Things Fall Apart","author":"Chinua Achebe","genre":"Novel"}
+
+### 9. Edit one field -> 200
+PATCH {{baseUrl}}/books/4
+Content-Type: application/json
+
+{"genre":"Classic Fiction"}
+
+### 10. Delete the book -> 204 with no body
+DELETE {{baseUrl}}/books/4
+
+### 11. Read the deleted book -> 404 {"error":"Book not found"}
+GET {{baseUrl}}/books/4
+
+### 12. Missing field -> 400 {"error":"genre is required"}
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{"title":"Half of a Yellow Sun","author":"Chimamanda Ngozi Adichie"}
+
+### 13. Client-supplied id -> 400 {"error":"Unsupported field: id"}
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{"id":50,"title":"A","author":"B","genre":"C"}
+
+### 14. Blank text after trimming -> 400
+PATCH {{baseUrl}}/books/1
+Content-Type: application/json
+
+{"title":"   "}
+
+### 15. Empty PATCH body -> 400
+PATCH {{baseUrl}}/books/1
+Content-Type: application/json
+
+{}
+
+### 16. Invalid id -> 400 {"error":"Invalid book ID"}
+GET {{baseUrl}}/books/abc
+
+### 17. Empty genre filter -> 400
+GET {{baseUrl}}/books?genre=
+
+### 18. Malformed JSON -> 400 {"error":"Malformed JSON in request body"}
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{"title": "Broken
+
+### 19. Unknown book -> 404
+GET {{baseUrl}}/books/999
+
+### 20. Unknown route -> 404 {"error":"Route not found"}
+GET {{baseUrl}}/shelves

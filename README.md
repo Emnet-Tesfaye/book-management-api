@@ -161,7 +161,7 @@ Node runs JavaScript outside the browser. Reading a file is slow compared with r
 
 A long synchronous loop is different. JavaScript runs on one main thread, so a loop that never gives control back blocks everything. Incoming requests would have to wait until the loop ends. Also, when several independent I/O operations are started, they do not always finish in the same order.
 
-The code is in `app.js` (`loadBooks` uses `await fs.readFile`) and `server.js` (`await loadBooks()` before the server starts listening).
+The code is in `books.js` (`loadBooks` uses `await fs.readFile`) and `server.js` (`await loadBooks()` before the server starts listening).
 
 ### Browser JavaScript versus Node
 
@@ -171,22 +171,21 @@ The code is in `app.js` (`loadBooks` uses `await fs.readFile`) and `server.js` (
 
 ### Globals and `process`
 
-`process.env.PORT` is read in `server.js` (`getPort`). It is converted to a number and checked. If it is missing, the port is 3000.
+`process.env.PORT` is read in `config.js` (`getPort`). It is converted to a number and checked. If it is missing, the port is 3000.
 
-`process.cwd()` is the folder where the terminal command was started. That can change from run to run. For example, running `node book-management-api/server.js` from a parent folder gives a different `process.cwd()`. A path built from the module location (`import.meta.dirname`) always points to the folder that contains the file. That is why `app.js` builds the path to `books.json` with `path.join(import.meta.dirname, 'books.json')`.
+`process.cwd()` is the folder where the terminal command was started. That can change from run to run. For example, running `node book-management-api/server.js` from a parent folder gives a different `process.cwd()`. A path built from the module location (`import.meta.dirname`) always points to the folder that contains the file. That is why `books.js` builds the path to `books.json` with `path.join(import.meta.dirname, 'books.json')`.
 
 ### ES modules
 
-`package.json` has `"type": "module"`, so files use `import` and `export` with local `.js` extensions. `server.js` imports `app` and `loadBooks` from `app.js`.
+`package.json` has `"type": "module"`, so files use `import` and `export` with local `.js` extensions. Each file has one clear job:
 
-The project has two JavaScript files. Each file is divided into clearly labelled parts:
-
-| File | Part | Responsibility |
-| --- | --- | --- |
-| `app.js` | Part 1: Validation | Check ids, the genre filter, and request bodies |
-| `app.js` | Part 2: Book data | Load `books.json`, keep the array in memory, create/read/update/delete (no HTTP code) |
-| `app.js` | Part 3: Express app | Middleware, routes, and JSON error responses (does not start the server) |
-| `server.js` | Entry file | Read and check `process.env.PORT`, load the data, then start listening |
+| File | Responsibility |
+| --- | --- |
+| `books.js` | Book data: load the seed file, keep the array in memory, create/read/update/delete (no HTTP code) |
+| `validation.js` | Check ids, the genre filter, and request bodies |
+| `app.js` | Express app: middleware, routes, and JSON error responses (does not start the server) |
+| `config.js` | Read and check `process.env.PORT` |
+| `server.js` | Entry file: load the data, then start listening |
 
 ### npm and `package.json`
 
@@ -194,7 +193,7 @@ The project has two JavaScript files. Each file is divided into clearly labelled
 
 ### Built-in modules
 
-`node:fs/promises` and `node:path` come with Node. They do not need `npm install`. The `node:` prefix shows that they are built in. They are used in `app.js`.
+`node:fs/promises` and `node:path` come with Node. They do not need `npm install`. The `node:` prefix shows that they are built in. They are used in `books.js`.
 
 ### What Node provides and what Express adds
 
@@ -209,7 +208,7 @@ Node provides the runtime, the event loop, the HTTP server tools, `fs`, `path`, 
 
 ### Weeks 1 and 2 review
 
-Arrays (`find`, `filter`, `findIndex`, `splice`), objects (spread and destructuring), functions, conditions, `async`/`await`, and `try`/`catch` are used where the task needs them, mainly in `app.js` and `server.js`.
+Arrays (`find`, `filter`, `findIndex`, `splice`), objects (spread and destructuring), functions, conditions, `async`/`await`, and `try`/`catch` are used where the task needs them, mainly in `books.js` and `server.js`.
 
 ## Limitations
 
@@ -220,7 +219,7 @@ Arrays (`find`, `filter`, `findIndex`, `splice`), objects (spread and destructur
 
 ## Author
 
-Emnet Tesfaye
+[Your Name]
 
 ## Project Context
 

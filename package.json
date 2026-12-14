@@ -1,0 +1,26 @@
+{
+  "name": "book-management-api",
+  "version": "1.0.0",
+  "description": "A small community library in Addis Ababa keeps a list of books. Searching and updating that list by hand takes time. This API lets another program list, find, add, replace, edit, and remove books through HTTP requests.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Emnet-Tesfaye/book-management-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Emnet-Tesfaye/book-management-api/issues"
+  },
+  "homepage": "https://github.com/Emnet-Tesfaye/book-management-api#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
